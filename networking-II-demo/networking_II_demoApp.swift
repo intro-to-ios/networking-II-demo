@@ -11,7 +11,9 @@ import SwiftUI
 struct networking_II_demoApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack{
+                RosterView()
+            }
         }
     }
 }
