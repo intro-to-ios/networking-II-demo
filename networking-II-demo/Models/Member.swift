@@ -7,11 +7,18 @@
 
 import Foundation
 
-struct Member: Identifiable {
+struct Member: Identifiable, Codable {
+    // var id: String {name}
     var id: UUID = UUID() // Make the model identifiable so you loop over it with for each!
     let name: String
     let subteam: String
     let position: String
+
+    enum CodingKeys: String, CodingKey {
+        case name
+        case subteam
+        case position
+    }
 }
 
 extension Member {
