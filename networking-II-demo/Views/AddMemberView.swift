@@ -32,8 +32,7 @@ struct AddMemberView: View {
                         position: position
                     )
                     
-                    // add member
-                    members.append(member)
+                    addMember(member: member)
                     
                     dismiss()
                 }
@@ -42,6 +41,14 @@ struct AddMemberView: View {
         }
         .navigationTitle("New Member")
         .navigationBarTitleDisplayMode(.inline)
+    }
+    
+    private func addMember (member: Member) {
+        Task {
+            do {
+                _ = try await NetworkManager.shared.addToRoster(member: member)
+            }
+        }
     }
 }
 

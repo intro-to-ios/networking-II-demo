@@ -40,10 +40,7 @@ struct RosterView: View {
             }
             
         }
-        .refreshable {
-            fetchRoster()
-        }
-        .onAppear{
+        .onAppear{ // same as .task but remove the Task{} from fetch Roster
             fetchRoster()
         }
     }
