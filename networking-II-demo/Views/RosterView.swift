@@ -9,7 +9,7 @@ import SwiftUI
 
 struct RosterView: View {
     
-    @State private var members: [Member] = Member.dummyData
+    @State private var members: [Member] = []
 
     var body: some View {
         NavigationStack {
@@ -39,6 +39,20 @@ struct RosterView: View {
                 
             }
             
+        }
+        .onAppear{
+            fetchRoster()
+        }
+    }
+    
+    private func fetchRoster () {
+        Task {
+            do {
+                members = try await NetworkManager.shared.fetchRoster()
+            }
+            catch {
+                print("Error fetching roster: \(error.localizedDescription)")
+            }
         }
     }
 }
