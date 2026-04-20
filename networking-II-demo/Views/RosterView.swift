@@ -20,11 +20,25 @@ struct RosterView: View {
                         .fontWeight(.bold)
                         .padding(.vertical, 30)
                     
-                    ForEach(viewModel.members) { member in
-                        MemberTileView(member: member)
-                        
-                        Divider()
+                    switch viewModel.status {
+                    case .idle,.loading:
+                        ProgressView("Loading Roster...")
+                    case .fetched:
+                        ForEach(viewModel.members) { member in
+                            MemberTileView(member: member)
+                            
+                            Divider()
+                        }
+                    case .error:
+                        Button {
+                            viewModel.fetchRoster()
+                        }
+                        label: {
+                            Image(systemName: "arrow.clockwise")
+                            Text("Try again")
+                        }
                     }
+                    
                 }
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {

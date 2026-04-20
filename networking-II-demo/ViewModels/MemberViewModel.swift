@@ -12,14 +12,20 @@ import Foundation
 class MemberViewModel {
     // No @Published wrappers needed! Just normal variables.
     var members: [Member] = []
+    var status: Status = .idle
     
     func fetchRoster () {
+        status = .loading
         Task {
+            // Why status = .loading not here?
             do {
+                try await Task.sleep(for: .seconds(2))
                 members = try await NetworkManager.shared.fetchRoster()
+                status = .fetched
             }
             catch {
                 print("Error fetching roster: \(error.localizedDescription)")
+                status = .error
             }
         }
     }
@@ -31,4 +37,11 @@ class MemberViewModel {
             }
         }
     }
+}
+
+enum Status {
+    case idle
+    case loading
+    case fetched
+    case error
 }
