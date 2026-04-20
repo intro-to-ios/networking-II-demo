@@ -9,7 +9,7 @@ import SwiftUI
 
 struct RosterView: View {
     
-    @State private var members: [Member] = []
+    @State var viewModel = MemberViewModel()
 
     var body: some View {
         NavigationStack {
@@ -20,7 +20,7 @@ struct RosterView: View {
                         .fontWeight(.bold)
                         .padding(.vertical, 30)
                     
-                    ForEach(members) { member in
+                    ForEach(viewModel.members) { member in
                         MemberTileView(member: member)
                         
                         Divider()
@@ -29,7 +29,7 @@ struct RosterView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         NavigationLink {
-                            AddMemberView(members: $members)
+                            AddMemberView()
                         } label: {
                             Image(systemName: "plus")
                         }
@@ -41,21 +41,10 @@ struct RosterView: View {
             
         }
         .refreshable {
-            fetchRoster()
+            viewModel.fetchRoster()
         }
         .onAppear{ // same as .task but remove the Task{} from fetch Roster
-            fetchRoster()
-        }
-    }
-    
-    private func fetchRoster () {
-        Task {
-            do {
-                members = try await NetworkManager.shared.fetchRoster()
-            }
-            catch {
-                print("Error fetching roster: \(error.localizedDescription)")
-            }
+            viewModel.fetchRoster()
         }
     }
 }

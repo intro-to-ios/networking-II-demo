@@ -9,7 +9,7 @@ import SwiftUI
 
 struct AddMemberView: View {
 
-    @Binding var members: [Member]
+    @State var viewModel = MemberViewModel()
     @Environment(\.dismiss) private var dismiss
 
     @State private var name = ""
@@ -32,7 +32,7 @@ struct AddMemberView: View {
                         position: position
                     )
                     
-                    addMember(member: member)
+                    viewModel.addMember(member: member)
                     
                     dismiss()
                 }
@@ -42,18 +42,10 @@ struct AddMemberView: View {
         .navigationTitle("New Member")
         .navigationBarTitleDisplayMode(.inline)
     }
-    
-    private func addMember (member: Member) {
-        Task {
-            do {
-                _ = try await NetworkManager.shared.addToRoster(member: member)
-            }
-        }
-    }
 }
 
 #Preview {
     NavigationStack {
-        AddMemberView(members: .constant([]))
+        AddMemberView()
     }
 }
