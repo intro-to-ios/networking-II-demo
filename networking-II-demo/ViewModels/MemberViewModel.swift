@@ -16,7 +16,7 @@ class MemberViewModel {
     
     func fetchRoster () {
         status = .loading
-        Task {
+        let fetchTask = Task {
             // Why status = .loading not here?
             do {
                 try await Task.sleep(for: .seconds(2))
@@ -25,6 +25,16 @@ class MemberViewModel {
             }
             catch {
                 print("Error fetching roster: \(error.localizedDescription)")
+                status = .error
+            }
+        }
+        
+        Task{
+            try await Task.sleep(for: .seconds(3))
+            
+            if (status == .loading){
+                fetchTask.cancel()
+                
                 status = .error
             }
         }
